@@ -1,0 +1,61 @@
+{
+  "project": {
+    "seed": 42
+  },
+  "data": {
+    "root": "data/SteelOM2SEM",
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.1,
+    "image_height": 256,
+    "image_width": 256,
+    "om_channels": 3,
+    "sem_channels": 1,
+    "batch_size": 16,
+    "num_workers": 0,
+    "train_augment_repeats": 5
+  },
+  "model": {
+    "backbone": "TransUNetPlus",
+    "use_transformer": true,
+    "bilinear": true,
+    "encoder_channels": [64, 128, 256, 512, 1024],
+    "decoder_channels": [512, 256, 128, 64, 32],
+    "transformer": {
+      "embed_dim": 768,
+      "depth": 8,
+      "num_heads": 12,
+      "mlp_ratio": 4,
+      "dim_feedforward": 3072,
+      "dropout": 0.1
+    }
+  },
+  "loss": {
+    "lambda_l1": 1.0,
+    "lambda_ssim": 0.5,
+    "lambda_perceptual": 0.05,
+    "lambda_gradient": 0.2,
+    "lambda_fft": 0.05,
+    "data_range": 1.0,
+    "physics_enabled": false,
+    "physics_weight": 0.5
+  },
+  "train": {
+    "optimizer": "adam",
+    "num_epochs": 200,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 10,
+    "lr_min": 0.0001,
+    "log_every_steps": 10,
+    "vis_every_steps": 100,
+    "vis_test_every_epochs": 50,
+    "checkpoint_every_epochs": 50
+  },
+  "run": {
+    "weights_root": "weights/runs",
+    "logs_root": "logs/runs",
+    "checkpoint_filename": "latest.pt",
+    "copy_config_to_run": true
+  }
+}

@@ -1,0 +1,24 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Training outputs
+logs/
+weights/
+runs/
+checkpoints/
+*.pt
+*.pth
+
+# Local environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Large/generated evaluation artifacts
+evaluation/
+evaluation_summary*.png
+evaluation_summary*.md
+
